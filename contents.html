@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Academic Library</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        .navbar {
+            padding: 15px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+
+        .search-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+        }
+
+        .subject-category {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            border-color: #007bff;
+        }
+
+        .subject-category h3 {
+            color: #2a5298;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subject-icon {
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: #f8f9fa;
+            color: #2a5298;
+        }
+
+        .book-count {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #e3f2fd;
+            color: #1e3c72;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .book-list {
+            display: none;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .book-list.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .book-item {
+            padding: 15px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #2a5298;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .book-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .book-info {
+            flex: 1;
+        }
+
+        .book-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-download {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            background: #e3f2fd;
+            color: #1e3c72;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-download:hover {
+            background: #2a5298;
+            color: white;
+        }
+
+        .btn-preview {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            background: #f0f2f5;
+            color: #666;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-preview:hover {
+            background: #666;
+            color: white;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 10px;
+        }
+
+        .search-input {
+            border-radius: 25px;
+            padding: 10px 20px;
+            border: 2px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #2a5298;
+            box-shadow: 0 0 0 0.2rem rgba(42, 82, 152, 0.25);
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-book-reader me-2"></i>
+                Academic Library
+            </a>
+            <div>
+                <a class="btn btn-outline-light" href="index.html">
+                    <i class="fas fa-home me-2"></i>Back to Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="search-container">
+            <input type="text" class="form-control search-input" id="searchInput" placeholder="Search for books, authors, or subjects...">
+        </div>
+
+        <h2 class="text-center mb-4">Academic Subjects</h2>
+
+        <div class="no-results">
+            <i class="fas fa-search mb-3" style="font-size: 48px; color: #ccc;"></i>
+            <h4>No matching results found</h4>
+            <p>Try different keywords or browse all subjects below</p>
+        </div>
+
+        <!-- English Section -->
+        <div class="subject-category" onclick="toggleBooks('english-books')">
+            <span class="book-count">3 Books</span>
+            <h3>
+                <span class="subject-icon"><i class="fas fa-language"></i></span>
+                English
+            </h3>
+            <div id="english-books" class="book-list">
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Word Power Made Easy</strong> - Norman Lewis
+                        <p class="text-muted mb-0">Master vocabulary and communication skills</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>High School English Grammar</strong> - Wren & Martin
+                        <p class="text-muted mb-0">Comprehensive English grammar guide</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Objective General English</strong> - SP Bakshi
+                        <p class="text-muted mb-0">Competitive exam preparation</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Polity Section -->
+        <div class="subject-category" onclick="toggleBooks('polity-books')">
+            <span class="book-count">3 Books</span>
+            <h3>
+                <span class="subject-icon"><i class="fas fa-landmark"></i></span>
+                Political Science
+            </h3>
+            <div id="polity-books" class="book-list">
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Indian Polity</strong> - M Laxmikanth
+                        <p class="text-muted mb-0">Comprehensive guide to Indian Political System</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Constitution of India</strong> - DD Basu
+                        <p class="text-muted mb-0">Detailed analysis of Indian Constitution</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Political Theory</strong> - OP Gauba
+                        <p class="text-muted mb-0">Introduction to political concepts</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Geography Section -->
+        <div class="subject-category" onclick="toggleBooks('geography-books')">
+            <span class="book-count">3 Books</span>
+            <h3>
+                <span class="subject-icon"><i class="fas fa-globe-americas"></i></span>
+                Geography
+            </h3>
+            <div id="geography-books" class="book-list">
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Certificate Physical and Human Geography</strong> - GC Leong
+                        <p class="text-muted mb-0">Fundamental concepts of geography</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Oxford Student Atlas</strong> - Oxford Publications
+                        <p class="text-muted mb-0">Comprehensive world atlas</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Geography of India</strong> - Majid Husain
+                        <p class="text-muted mb-0">Detailed Indian geography reference</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="subject-category" onclick="toggleBooks('history-books')">
+            <span class="book-count">6 Books</span>
+            <h3>
+                <span class="subject-icon"><i class="fas fa-history"></i></span>
+                History
+            </h3>
+            <div id="history-books" class="book-list">
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>India's Ancient Past</strong> - RS Sharma
+                        <p class="text-muted mb-0">Ancient Indian history</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>India's Struggle for Independence</strong> - Bipan Chandra
+                        <p class="text-muted mb-0">Modern Indian history</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>World History</strong> - Norman Lowe
+                        <p class="text-muted mb-0">Comprehensive world history</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Ancient Civilizations</strong> - Chris Scarre
+                        <p class="text-muted mb-0">Study of early human civilizations</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Medieval History</strong> - Maurice Keen
+                        <p class="text-muted mb-0">Comprehensive medieval period study</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Modern World History</strong> - John P. McKay
+                        <p class="text-muted mb-0">Contemporary historical developments</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Economics Section -->
+        <div class="subject-category" onclick="toggleBooks('economics-books')">
+            <span class="book-count">6 Books</span>
+            <h3>
+                <span class="subject-icon"><i class="fas fa-chart-line"></i></span>
+                Economics
+            </h3>
+            <div id="economics-books" class="book-list">
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Indian Economy</strong> - Ramesh Singh
+                        <p class="text-muted mb-0">Contemporary Indian economy</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Macroeconomics</strong> - TR Jain
+                        <p class="text-muted mb-0">Principles of macroeconomics</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Economics</strong> - Sanjeev Verma
+                        <p class="text-muted mb-0">Basic economic concepts</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Development Economics</strong> - Debraj Ray
+                        <p class="text-muted mb-0">Economic development and growth theory</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Microeconomics</strong> - HL Ahuja
+                        <p class="text-muted mb-0">Comprehensive microeconomic theory</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>International Economics</strong> - Paul Krugman
+                        <p class="text-muted mb-0">Global trade and international economics</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Biology Section -->
+        <div class="subject-category" onclick="toggleBooks('biology-books')">
+            <span class="book-count">5 Books</span>
+            <h3>
+                <span class="subject-icon"><i class="fas fa-dna"></i></span>
+                Biology
+            </h3>
+            <div id="biology-books" class="book-list">
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Campbell Biology</strong> - Lisa A. Urry
+                        <p class="text-muted mb-0">Comprehensive biology concepts and principles</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Molecular Biology of the Cell</strong> - Bruce Alberts
+                        <p class="text-muted mb-0">Advanced cellular and molecular biology</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Human Physiology</strong> - Sherwood
+                        <p class="text-muted mb-0">Detailed study of human body systems</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Genetics: Analysis and Principles</strong> - Robert Brooker
+                        <p class="text-muted mb-0">Modern genetics and inheritance patterns</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Essential Cell Biology</strong> - Alberts et al.
+                        <p class="text-muted mb-0">Fundamental concepts in cell biology</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chemistry Section -->
+        <div class="subject-category" onclick="toggleBooks('chemistry-books')">
+            <span class="book-count">5 Books</span>
+            <h3>
+                <span class="subject-icon"><i class="fas fa-flask"></i></span>
+                Chemistry
+            </h3>
+            <div id="chemistry-books" class="book-list">
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Physical Chemistry</strong> - Peter Atkins
+                        <p class="text-muted mb-0">Comprehensive physical chemistry concepts</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Organic Chemistry</strong> - Morrison & Boyd
+                        <p class="text-muted mb-0">Classic text on organic chemistry</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Inorganic Chemistry</strong> - JD Lee
+                        <p class="text-muted mb-0">Comprehensive inorganic chemistry guide</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Analytical Chemistry</strong> - Skoog & West
+                        <p class="text-muted mb-0">Principles of analytical methods</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Biochemistry</strong> - Lehninger
+                        <p class="text-muted mb-0">Principles of biochemistry</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mathematics Section -->
+        <div class="subject-category" onclick="toggleBooks('mathematics-books')">
+            <span class="book-count">6 Books</span>
+            <h3>
+                <span class="subject-icon"><i class="fas fa-square-root-alt"></i></span>
+                Mathematics
+            </h3>
+            <div id="mathematics-books" class="book-list">
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Higher Engineering Mathematics</strong> - BS Grewal
+                        <p class="text-muted mb-0">Advanced mathematics for engineering</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Calculus</strong> - Thomas & Finney
+                        <p class="text-muted mb-0">Comprehensive calculus concepts</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Linear Algebra</strong> - Gilbert Strang
+                        <p class="text-muted mb-0">Introduction to linear algebra</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Real Analysis</strong> - Walter Rudin
+                        <p class="text-muted mb-0">Principles of mathematical analysis</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Differential Equations</strong> - Dennis G. Zill
+                        <p class="text-muted mb-0">Solutions to differential equations</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-info">
+                        <strong>Discrete Mathematics</strong> - Kenneth H. Rosen
+                        <p class="text-muted mb-0">Mathematical structures for computer science</p>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-preview"><i class="fas fa-eye me-1"></i> Preview</button>
+                        <button class="btn-download"><i class="fas fa-download me-1"></i> Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center">
+            <p class="mb-0">&copy; 2025 Academic Library. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleBooks(id) {
+            const bookList = document.getElementById(id);
+            const allBookLists = document.getElementsByClassName('book-list');
+            
+            // Close all other book lists
+            Array.from(allBookLists).forEach(list => {
+                if (list.id !== id) {
+                    list.classList.remove('active');
+                }
+            });
+            
+            // Toggle the clicked book list
+            bookList.classList.toggle('active');
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const categories = document.getElementsByClassName('subject-category');
+            const noResults = document.querySelector('.no-results');
+            let hasResults = false;
+
+            Array.from(categories).forEach(category => {
+                const title = category.querySelector('h3').textContent.toLowerCase();
+                const books = category.querySelectorAll('.book-item');
+                let categoryHasMatch = false;
+
+                books.forEach(book => {
+                    const bookTitle = book.querySelector('strong').textContent.toLowerCase();
+                    const bookAuthor = book.querySelector('strong').nextSibling.textContent.toLowerCase();
+                    const bookDesc = book.querySelector('.text-muted').textContent.toLowerCase();
+
+                    if (bookTitle.includes(searchTerm) || 
+                        bookAuthor.includes(searchTerm) || 
+                        bookDesc.includes(searchTerm) ||
+                        title.includes(searchTerm)) {
+                        book.style.display = 'flex';
+                        categoryHasMatch = true;
+                    } else {
+                        book.style.display = 'none';
+                    }
+                });
+
+                if (categoryHasMatch) {
+                    category.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    category.style.display = 'none';
+                }
+            });
+
+            noResults.style.display = hasResults ? 'none' : 'block';
+        });
+
+        // Preview and Download button handlers
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn-preview') || 
+                e.target.parentElement.classList.contains('btn-preview')) {
+                e.stopPropagation();
+                alert('Preview feature coming soon!');
+            }
+            if (e.target.classList.contains('btn-download') || 
+                e.target.parentElement.classList.contains('btn-download')) {
+                e.stopPropagation();
+                alert('Download feature coming soon!');
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

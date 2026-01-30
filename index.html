@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modern Website</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="signup-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span class="brand-text">Creative</span>
+                <span class="brand-highlight">Hub</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#loginModal" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#signupModal" data-bs-toggle="modal" data-bs-target="#signupModal">Sign Up</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-background">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1" alt="Graduation celebration" class="hero-image">
+        </div>
+        <div class="container hero-content">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="hero-text-wrapper">
+                        <h1 class="hero-title">Welcome to Creative Hub</h1>
+                        <div class="hero-subtitle">
+                            <span class="typed-text">Your Gateway to</span>
+                            <span class="typing-words">
+                                <span>Success</span>
+                                <span>Knowledge</span>
+                                <span>Excellence</span>
+                                <span>Growth</span>
+                            </span>
+                        </div>
+                        <p class="hero-description">Empowering students with quality education, career opportunities, and comprehensive resources all in one place.</p>
+                        <div class="hero-buttons">
+                            <a href="#services" class="hero-btn primary-btn">
+                                <span class="btn-content">
+                                    <i class="fas fa-compass"></i>
+                                    Explore Services
+                                </span>
+                            </a>
+                            <a href="#about" class="hero-btn secondary-btn">
+                                <span class="btn-content">
+                                    <i class="fas fa-info-circle"></i>
+                                    Learn More
+                                </span>
+                            </a>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-icon"><i class="fas fa-users"></i></span>
+                                <span class="stat-number">5000+</span>
+                                <span class="stat-label">Active Users</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon"><i class="fas fa-book-reader"></i></span>
+                                <span class="stat-number">1000+</span>
+                                <span class="stat-label">Resources</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon"><i class="fas fa-certificate"></i></span>
+                                <span class="stat-number">100+</span>
+                                <span class="stat-label">Courses</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <a href="#about" class="scroll-down">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container text-center">
+            <h2 class="section-title">OUR SERVICES</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <div class="service-icon">
+                                <i class="fas fa-book-reader"></i>
+                            </div>
+                            <h3 class="service-title">Contents</h3>
+                            <p class="service-description">Access our extensive library of books and study materials.</p>
+                            <div class="service-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">1000+</span>
+                                    <span class="stat-label">Books</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">8</span>
+                                    <span class="stat-label">Categories</span>
+                                </div>
+                            </div>
+                            <a href="contents.html" class="service-button contents-btn">
+                                <span class="button-content">
+                                    <i class="fas fa-book"></i>
+                                    Find Books
+                                </span>
+                                <span class="button-icon">
+                                    <i class="fas fa-arrow-right"></i>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <div class="service-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h3 class="service-title">Jobs</h3>
+                            <p class="service-description">Discover career opportunities and job listings.</p>
+                            <div class="service-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">500+</span>
+                                    <span class="stat-label">Openings</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">50+</span>
+                                    <span class="stat-label">Companies</span>
+                                </div>
+                            </div>
+                            <a href="Jobs.html" target="_blank" class="service-button jobs-btn">
+                                <span class="button-content">
+                                    <i class="fas fa-search"></i>
+                                    Find Jobs
+                                </span>
+                                <span class="button-icon">
+                                    <i class="fas fa-arrow-right"></i>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <div class="service-icon">
+                                <i class=""></i>
+                            </div>
+                            <h3 class="service-title">Course</h3>
+                            <p class="service-description">Browse and enroll in our educational courses.</p>
+                            <div class="service-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">100+</span>
+                                    <span class="stat-label">Courses</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">20+</span>
+                                    <span class="stat-label">Categories</span>
+                                </div>
+                            </div>
+                            <a href="select_course.html" class="service-button course-btn">
+                                <span class="button-content">
+                                    <i class="fas fa-laptop"></i>
+                                    Select Course
+                                </span>
+                                <span class="button-icon">
+                                    <i class="fas fa-arrow-right"></i>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <h2 class="section-title text-center">About Creative Hub</h2>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <div class="about-card">
+                            <h3 class="about-subtitle">Who We Are</h3>
+                            <p class="about-text">Creative Hub is a comprehensive platform dedicated to empowering students and young professionals. We believe in providing quality education, career opportunities, and resources all in one place.</p>
+                            
+                            <div class="achievement-stats">
+                                <div class="achievement-item">
+                                    <span class="achievement-number">5000+</span>
+                                    <span class="achievement-label">Active Users</span>
+                                </div>
+                                <div class="achievement-item">
+                                    <span class="achievement-number">100+</span>
+                                    <span class="achievement-label">Expert Mentors</span>
+                                </div>
+                                <div class="achievement-item">
+                                    <span class="achievement-number">95%</span>
+                                    <span class="achievement-label">Success Rate</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="features-grid">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <h4>Quality Education</h4>
+                                <p>Access to premium study materials and expert-led courses</p>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h4>Community Support</h4>
+                                <p>Connect with peers and mentors for guidance</p>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <h4>Career Growth</h4>
+                                <p>Direct access to job opportunities and career counseling</p>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                                <h4>Certifications</h4>
+                                <p>Industry-recognized certificates upon course completion</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-image-container">
+                        <div class="about-image-card">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" alt="Students collaborating" class="img-fluid main-image">
+                            <div class="experience-badge">
+                                <span class="years">5+</span>
+                                <span class="text">Years of Excellence</span>
+                            </div>
+                        </div>
+                        <div class="about-cards-wrapper">
+                            <div class="floating-card card-1">
+                                <i class="fas fa-book-reader"></i>
+                                <span>1000+ Books</span>
+                            </div>
+                            <div class="floating-card card-2">
+                                <i class="fas fa-laptop-code"></i>
+                                <span>100+ Courses</span>
+                            </div>
+                            <div class="floating-card card-3">
+                                <i class="fas fa-user-graduate"></i>
+                                <span>10000+ Graduates</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <h2 class="section-title text-center">GET IN TOUCH</h2>
+            <div class="row justify-content-center g-4">
+                <div class="col-md-6">
+                    <div class="contact-info-card">
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Email Us</h3>
+                                <p>mokaifsiddiue175@gmail.com</p>
+                                <a href="mailto:mokaifsiddiue175@gmail.com" class="contact-link">Send Email</a>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Call Us</h3>
+                                <p>+91 8787038719</p>
+                                <a href="tel:+918787038719" class="contact-link">Make Call</a>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Visit Us</h3>
+                                <p>Creative Hub Office, Tech Park</p>
+                                <a href="#" class="contact-link">Get Directions</a>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="#" class="social-link facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-form-card">
+                        <h3>Send Message</h3>
+                        <form id="contactForm">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="name" placeholder="Your Name" required>
+                                <label for="name">Your Name</label>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="contactEmail" placeholder="Your Email" required>
+                                <label for="contactEmail">Your Email</label>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="subject" placeholder="Subject" required>
+                                <label for="subject">Subject</label>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <textarea class="form-control" id="message" placeholder="Your Message" style="height: 120px" required></textarea>
+                                <label for="message">Your Message</label>
+                            </div>
+                            <button type="submit" class="btn-send-message">
+                                <span class="button-content">
+                                    Send Message
+                                    <i class="fas fa-paper-plane"></i>
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p>&copy; 2025 Creative Hub. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">Login</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" placeholder="Enter your password">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="signupModalLabel">Create Your Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 border-end border-light">
+                            <div class="signup-benefits">
+                                <h6>Why Join Creative Hub?</h6>
+                                <ul>
+                                    <li><i class="fas fa-check-circle"></i> Access to premium educational content</li>
+                                    <li><i class="fas fa-check-circle"></i> Personalized learning experience</li>
+                                    <li><i class="fas fa-check-circle"></i> Connect with industry experts</li>
+                                    <li><i class="fas fa-check-circle"></i> Regular updates on new courses</li>
+                                    <li><i class="fas fa-check-circle"></i> Community support and networking</li>
+                                </ul>
+                            </div>
+                            <div class="signup-testimonial">
+                                <div class="testimonial-content">
+                                    <i class="fas fa-quote-left"></i>
+                                    <p>"Creative Hub has been instrumental in my career growth. The resources and community support are invaluable!"</p>
+                                    <div class="testimonial-author">
+                                        <div class="author-info">
+                                            <h6>Sarah Johnson</h6>
+                                            <small>Software Developer</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <form class="signup-form">
+                                <div class="mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" class="form-control" placeholder="Enter your full name" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email Address</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                        <input type="email" class="form-control" placeholder="Enter your email" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control" id="signupPassword" placeholder="Create a password" required>
+                                    </div>
+                                    <div class="password-strength">
+                                        <small>Password strength:</small>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-success" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Confirm Password</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your password" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Field of Interest</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-graduation-cap"></i></span>
+                                        <select class="form-select" required>
+                                            <option value="" selected disabled>Choose your field</option>
+                                            <option value="computer-science">Computer Science</option>
+                                            <option value="engineering">Engineering</option>
+                                            <option value="mathematics">Mathematics</option>
+                                            <option value="physics">Physics</option>
+                                            <option value="chemistry">Chemistry</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="termsCheck" required>
+                                    <label class="form-check-label" for="termsCheck">
+                                        I agree to the <a href="#" class="text-primary">Terms of Service</a> and <a href="#" class="text-primary">Privacy Policy</a>
+                                    </label>
+                                </div>
+                                <button type="submit" class="signup-submit-btn">
+                                    <i class="fas fa-user-plus me-2"></i>Create Account
+                                </button>
+                                <div class="text-center mt-3">
+                                    <small class="text-muted">Already have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" class="text-primary">Login here</a></small>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Navigation Script -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const navbar = document.querySelector('.navbar');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        // Handle navbar background on scroll
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Handle active nav link
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Update active nav link on scroll
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= sectionTop - 60) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Enhanced Password Strength Indicator
+        const passwordInput = document.querySelector('#signupPassword');
+        const confirmPasswordInput = document.querySelector('#confirmPassword');
+        const progressBar = document.querySelector('.password-strength .progress-bar');
+        const passwordStrengthText = document.querySelector('.password-strength small');
+        
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            let feedback = [];
+            
+            // Length check
+            if (password.length >= 8) {
+                strength += 20;
+            } else {
+                feedback.push("Password should be at least 8 characters long");
+            }
+            
+            // Uppercase check
+            if (password.match(/[A-Z]/)) {
+                strength += 20;
+            } else {
+                feedback.push("Include at least one uppercase letter");
+            }
+            
+            // Lowercase check
+            if (password.match(/[a-z]/)) {
+                strength += 20;
+            } else {
+                feedback.push("Include at least one lowercase letter");
+            }
+            
+            // Number check
+            if (password.match(/[0-9]/)) {
+                strength += 20;
+            } else {
+                feedback.push("Include at least one number");
+            }
+            
+            // Special character check
+            if (password.match(/[^A-Za-z0-9]/)) {
+                strength += 20;
+            } else {
+                feedback.push("Include at least one special character");
+            }
+            
+            return { strength, feedback };
+        }
+
+        function updatePasswordStrengthUI(strength, feedback) {
+            // Update progress bar
+            progressBar.style.width = strength + '%';
+            
+            // Update color based on strength
+            if (strength < 40) {
+                progressBar.className = 'progress-bar bg-danger';
+                passwordStrengthText.textContent = 'Weak: ' + feedback.join(', ');
+            } else if (strength < 80) {
+                progressBar.className = 'progress-bar bg-warning';
+                passwordStrengthText.textContent = 'Medium: ' + feedback.join(', ');
+            } else {
+                progressBar.className = 'progress-bar bg-success';
+                passwordStrengthText.textContent = 'Strong password!';
+            }
+        }
+
+        if (passwordInput && progressBar) {
+            passwordInput.addEventListener('input', function() {
+                const { strength, feedback } = checkPasswordStrength(this.value);
+                updatePasswordStrengthUI(strength, feedback);
+                
+                // Check if passwords match
+                if (confirmPasswordInput.value) {
+                    validatePasswordsMatch();
+                }
+            });
+            
+            confirmPasswordInput.addEventListener('input', validatePasswordsMatch);
+        }
+        
+        function validatePasswordsMatch() {
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            
+            if (confirmPassword && password !== confirmPassword) {
+                confirmPasswordInput.classList.add('is-invalid');
+                confirmPasswordInput.classList.remove('is-valid');
+            } else if (confirmPassword) {
+                confirmPasswordInput.classList.add('is-valid');
+                confirmPasswordInput.classList.remove('is-invalid');
+                
+            }
+        }
+
+        // Enhanced Form Validation
+        const signupForm = document.querySelector('.signup-form');
+        
+        if (signupForm) {
+            signupForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const password = passwordInput.value;
+                const confirmPassword = confirmPasswordInput.value;
+                const { strength } = checkPasswordStrength(password);
+                
+                // Validate password strength
+                if (strength < 60) {
+                    showFormError('Please choose a stronger password that meets all requirements.');
+                    return;
+                }
+                
+                // Validate password match
+                if (password !== confirmPassword) {
+                    showFormError('Passwords do not match!');
+                    return;
+                }
+                
+                // If validation passes, you can submit the form
+                showFormSuccess('Account created successfully!');
+                
+                // Reset form and close modal
+                this.reset();
+                const modal = bootstrap.Modal.getInstance(document.querySelector('#signupModal'));
+                modal.hide();
+            });
+        }
+        
+        function showFormError(message) {
+            // Create error alert
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-danger alert-dismissible fade show mt-3';
+            alertDiv.innerHTML = `
+                <i class="fas fa-exclamation-circle me-2"></i>${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+            
+            // Insert alert before the form
+            const form = document.querySelector('.signup-form');
+            form.parentNode.insertBefore(alertDiv, form);
+            
+            // Auto-dismiss after 5 seconds
+            setTimeout(() => {
+                alertDiv.classList.remove('show');
+                setTimeout(() => alertDiv.remove(), 150);
+            }, 5000);
+        }
+        
+        function showFormSuccess(message) {
+            // Create success alert
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-success alert-dismissible fade show mt-3';
+            alertDiv.innerHTML = `
+                <i class="fas fa-check-circle me-2"></i>${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+            
+            // Insert alert before the form
+            const form = document.querySelector('.signup-form');
+            form.parentNode.insertBefore(alertDiv, form);
+            
+            // Auto-dismiss after 3 seconds
+            setTimeout(() => {
+                alertDiv.classList.remove('show');
+                setTimeout(() => alertDiv.remove(), 150);
+            }, 3000);
+        }
+    });
+    </script>
+</body>
+</html>
+
+<style>
+    /* Add this to your existing styles */
+    .section-title {
+        font-size: 2.5rem;
+        color: #2a5298;
+        margin-bottom: 2rem;
+        position: relative;
+        padding-bottom: 1rem;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, #00ffbb, #00bfff);
+        border-radius: 2px;
+    }
+
+    .service-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+        border: 1px solid #eee;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transform: translateX(-100%);
+        transition: 0.6s;
+    }
+
+    .service-card:hover::before {
+        transform: translateX(100%);
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .service-icon {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        color: #2a5298;
+        transition: all 0.3s ease;
+    }
+
+    .service-card:hover .service-icon {
+        transform: scale(1.1);
+        color: #00bfff;
+    }
+
+    .service-title {
+        font-size: 1.8rem;
+        color: #2a5298;
+        margin-bottom: 1rem;
+    }
+
+    .service-description {
+        color: #666;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+
+    .service-stats {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-bottom: 1.5rem;
+        padding: 1rem 0;
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-number {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2a5298;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        color: #666;
+    }
+
+    .service-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.8rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        color: white;
+    }
+
+    .button-content {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .button-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        position: relative;
+        z-index: 1;
+        transition: transform 0.3s ease;
+    }
+
+    .service-button:hover .button-icon {
+        transform: translateX(3px);
+    }
+
+    .contents-btn {
+        background: linear-gradient(45deg, #00ffbb, #00bfff);
+        box-shadow: 0 4px 15px rgba(0, 191, 255, 0.3);
+    }
+
+    .jobs-btn {
+        background: linear-gradient(45deg, #ff6b6b, #ff9f43);
+        box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+    }
+
+    .course-btn {
+        background: linear-gradient(45deg, #a55eea, #8854d0);
+        box-shadow: 0 4px 15px rgba(165, 94, 234, 0.3);
+    }
+
+    .service-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), transparent);
+        transform: translateX(-100%) rotate(45deg);
+        transition: 0.6s;
+    }
+
+    .service-button:hover::before {
+        transform: translateX(100%) rotate(45deg);
+    }
+
+    .service-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 768px) {
+        .service-card {
+            padding: 1.5rem;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+        }
+
+        .service-stats {
+            gap: 1rem;
+        }
+    }
+
+    /* Contact Section Styles */
+    .contact-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 80px 0;
+    }
+
+    .contact-info-card, .contact-form-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        height: 100%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .contact-info-card:hover, .contact-form-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .contact-info-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    .contact-info-item:last-child {
+        margin-bottom: 1rem;
+    }
+
+    .contact-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #00ffbb, #00bfff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        color: white;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+    }
+
+    .contact-info-item:hover .contact-icon {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .contact-details h3 {
+        color: #2a5298;
+        font-size: 1.2rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .contact-details p {
+        color: #666;
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-link {
+        color: #00bfff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .contact-link:hover {
+        color: #2a5298;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        justify-content: center;
+    }
+
+    .social-link {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+        transform: translateY(-3px);
+    }
+
+    .facebook {
+        background: #1877f2;
+    }
+
+    .twitter {
+        background: #1da1f2;
+    }
+
+    .linkedin {
+        background: #0077b5;
+    }
+
+    .instagram {
+        background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    }
+
+    .contact-form-card h3 {
+        color: #2a5298;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .form-control {
+        border: 2px solid #eee;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #00bfff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 191, 255, 0.25);
+    }
+
+    .btn-send-message {
+        width: 100%;
+        padding: 1rem;
+        border: none;
+        border-radius: 50px;
+        background: linear-gradient(45deg, #00ffbb, #00bfff);
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .btn-send-message:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 191, 255, 0.4);
+    }
+
+    .btn-send-message i {
+        transition: all 0.3s ease;
+    }
+
+    .btn-send-message:hover i {
+        transform: translateX(3px);
+    }
+
+    @media (max-width: 768px) {
+        .contact-info-card, .contact-form-card {
+            padding: 1.5rem;
+        }
+
+        .contact-info-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            margin-top: 1.5rem;
+        }
+    }
+
+    /* About Section Styles */
+    .about-section {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        padding: 100px 0;
+        overflow: hidden;
+    }
+
+    .about-content {
+        padding-right: 2rem;
+    }
+
+    .about-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transform: translateY(0);
+        transition: all 0.3s ease;
+    }
+
+    .about-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .about-subtitle {
+        color: #2a5298;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        position: relative;
+        display: inline-block;
+    }
+
+    .about-subtitle::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: linear-gradient(90deg, #00ffbb, #00bfff);
+        border-radius: 2px;
+    }
+
+    .about-text {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+    }
+
+    .achievement-stats {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .achievement-item {
+        text-align: center;
+        flex: 1;
+    }
+
+    .achievement-number {
+        display: block;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2a5298;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(45deg, #00ffbb, #00bfff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .achievement-label {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .feature-item {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+    }
+
+    .feature-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #00ffbb, #00bfff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        color: white;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .feature-item:hover .feature-icon {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .feature-item h4 {
+        color: #2a5298;
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-item p {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 0;
+    }
+
+    .about-image-container {
+        position: relative;
+        padding: 2rem;
+    }
+
+    .about-image-card {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .main-image {
+        border-radius: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .about-image-card:hover .main-image {
+        transform: scale(1.05);
+    }
+
+    .experience-badge {
+        position: absolute;
+        bottom: 30px;
+        right: -20px;
+        background: linear-gradient(45deg, #00ffbb, #00bfff);
+        color: white;
+        padding: 1rem;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 191, 255, 0.3);
+    }
+
+    .experience-badge .years {
+        display: block;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .experience-badge .text {
+        font-size: 0.9rem;
+    }
+
+    .about-cards-wrapper {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+
+    .floating-card {
+        position: absolute;
+        background: white;
+        padding: 1rem;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .floating-card i {
+        color: #2a5298;
+        font-size: 1.2rem;
+    }
+
+    .floating-card span {
+        color: #666;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .card-1 {
+        top: 20%;
+        left: 0;
+        animation-delay: 0s;
+    }
+
+    .card-2 {
+        top: 50%;
+        right: 0;
+        animation-delay: 1s;
+    }
+
+    .card-3 {
+        bottom: 20%;
+        left: 10%;
+        animation-delay: 2s;
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    @media (max-width: 992px) {
+        .about-content {
+            padding-right: 0;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .about-image-container {
+            padding: 1rem;
+        }
+
+        .floating-card {
+            display: none;
+        }
+    }
+
+    /* Hero Section Styles */
+    .hero {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        overflow: hidden;
+        background: #000;
+    }
+
+    .hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.7;
+        animation: zoomInOut 20s infinite alternate;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 100%);
+        z-index: 1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 80px 0;
+    }
+
+    .hero-text-wrapper {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 1s ease forwards;
+        animation-delay: 0.5s;
+    }
+
+    .hero-title {
+        font-size: 4rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero-subtitle {
+        font-size: 2rem;
+        color: #fff;
+        margin-bottom: 1.5rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .typing-words {
+        position: relative;
+        display: inline-block;
+        min-width: 200px;
+    }
+
+    .typing-words span {
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: linear-gradient(45deg, #00ffbb, #00bfff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: words 12s infinite;
+        opacity: 0;
+    }
+
+    .typing-words span:nth-child(2) { animation-delay: 3s; }
+    .typing-words span:nth-child(3) { animation-delay: 6s; }
+    .typing-words span:nth-child(4) { animation-delay: 9s; }
+
+    .hero-description {
+        font-size: 1.2rem;
+        color: rgba(255,255,255,0.9);
+        margin-bottom: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-bottom: 3rem;
+    }
+
+    .hero-btn {
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .primary-btn {
+        background: linear-gradient(45deg, #00ffbb, #00bfff);
+        color: white;
+        box-shadow: 0 4px 15px rgba(0, 191, 255, 0.3);
+    }
+
+    .secondary-btn {
+        background: rgba(255,255,255,0.1);
+        color: white;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .hero-btn:hover {
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    .primary-btn:hover {
+        box-shadow: 0 6px 20px rgba(0, 191, 255, 0.4);
+    }
+
+    .secondary-btn:hover {
+        background: rgba(255,255,255,0.2);
+    }
+
+    .btn-content {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 2rem;
+    }
+
+    .stat-item {
+        text-align: center;
+        color: white;
+    }
+
+    .stat-icon {
+        font-size: 1.5rem;
+        color: #00bfff;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        display: block;
+        background: linear-gradient(45deg, #00ffbb, #00bfff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        color: rgba(255,255,255,0.8);
+    }
+
+    .hero-scroll-indicator {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+    }
+
+    .scroll-down {
+        color: white;
+        font-size: 1.5rem;
+        animation: bounce 2s infinite;
+        display: block;
+    }
+
+    @keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes words {
+        0%, 20% { opacity: 0; transform: translateY(10px); }
+        5%, 15% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+        40% { transform: translateY(-10px); }
+        60% { transform: translateY(-5px); }
+    }
+
+    @keyframes zoomInOut {
+        from { transform: scale(1); }
+        to { transform: scale(1.1); }
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            padding: 0 1rem;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+            gap: 1rem;
+            padding: 0 2rem;
+        }
+
+        .hero-stats {
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            padding: 0 1rem;
+        }
+    }
+
+    /* Navigation Styles */
+    .navbar {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1rem 0;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar.scrolled {
+        padding: 0.5rem 0;
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #2a5298;
+        transition: all 0.3s ease;
+    }
+
+    .brand-text {
+        color: #2a5298;
+    }
+
+    .brand-highlight {
+        background: linear-gradient(45deg, #00ffbb, #00bfff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-left: 5px;
+    }
+
+    .navbar-toggler {
+        border: none;
+        padding: 0.5rem;
+        color: #2a5298;
+        background: transparent;
+    }
+
+    .navbar-toggler:focus {
+        box-shadow: none;
+    }
+
+    .navbar-toggler i {
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .navbar-nav {
+        align-items: center;
+    }
+
+    .nav-item {
+        position: relative;
+        margin: 0 0.2rem;
+    }
+
+    .nav-link {
+        color: #2a5298;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .nav-link i {
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+        color: #00bfff;
+    }
+
+    .nav-link:hover i {
+        transform: translateY(-2px);
+    }
+
+    .nav-link.active {
+        color: #00bfff;
+    }
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(45deg, #00ffbb, #00bfff);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+        width: 80%;
+    }
+
+    .nav-btn {
+        padding: 0.6rem 1.5rem;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+    }
+
+    .login-btn {
+        background: transparent;
+        color: #2a5298;
+        border: 2px solid #2a5298;
+    }
+
+    .login-btn:hover {
+        background: rgba(42, 82, 152, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .signup-btn {
+        background: linear-gradient(45deg, #00ffbb, #00bfff);
+        color: white;
+        box-shadow: 0 4px 15px rgba(0, 191, 255, 0.3);
+    }
+
+    .signup-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 191, 255, 0.4);
+    }
+
+    @media (max-width: 991.98px) {
+        .navbar-collapse {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 1rem;
+        }
+
+        .nav-item {
+            margin: 0.5rem 0;
+        }
+
+        .nav-link {
+            justify-content: flex-start;
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-btn {
+            width: 100%;
+            justify-content: center;
+            margin: 0.5rem 0;
+        }
+    }
+
+    /* Add Signup Modal Styles */
+    #signupModal .modal-content {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: white;
+        position: relative;
+    }
+
+    /* Add decorative background elements */
+    #signupModal .modal-content::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 10% 20%, rgba(0, 255, 187, 0.1) 0%, transparent 20%),
+            radial-gradient(circle at 90% 80%, rgba(0, 191, 255, 0.1) 0%, transparent 20%),
+            linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+        pointer-events: none;
+        border-radius: 20px;
+    }
+
+    #signupModal .modal-content::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        pointer-events: none;
+        opacity: 0.5;
+        border-radius: 20px;
+    }
+
+    .signup-benefits {
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.2);
+    }
+
+    .signup-benefits h6 {
+        font-size: 1.2rem;
+        color: #00ffbb;
+    }
+
+    .signup-benefits li {
+        font-size: 1rem;
+        padding: 0.5rem 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .signup-benefits i {
+        font-size: 1.2rem;
+    }
+
+    .signup-testimonial {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.2);
+    }
+
+    .testimonial-content i {
+        font-size: 2rem;
+        color: #00ffbb;
+    }
+
+    .testimonial-content p {
+        font-size: 1rem;
+        line-height: 1.6;
+        margin: 1rem 0;
+    }
+
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .author-info h6 {
+        color: #00ffbb;
+    }
+
+    .signup-form {
+        padding: 1rem;
+    }
+
+    .signup-form .form-label {
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 500;
+    }
+
+    .signup-form .input-group {
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+    }
+
+    .signup-form .input-group:focus-within {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(0, 255, 187, 0.3);
+        box-shadow: 0 0 0 4px rgba(0, 255, 187, 0.1);
+    }
+
+    .signup-form .form-control,
+    .signup-form .form-select {
+        background: transparent;
+        border: none;
+        color: white;
+        padding: 0.8rem 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .signup-form .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .signup-form .form-control:focus,
+    .signup-form .form-select:focus {
+        box-shadow: none;
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .signup-form .form-select {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2300ffbb' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    }
+
+    .signup-form .form-select option {
+        background: #1e3c72;
+        color: white;
+    }
+
+    .password-strength {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.5rem;
+        border-radius: 5px;
+    }
+
+    .signup-form .form-check-input {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .signup-form .form-check-input:checked {
+        background-color: #00ffbb;
+        border-color: #00ffbb;
+    }
+
+    .signup-form .form-check-label {
+        font-size: 0.9rem;
+    }
+
+    .signup-form .form-check-label a {
+        text-decoration: none;
+    }
+
+    .signup-submit-btn {
+        background: linear-gradient(45deg, #00ffbb, #00bfff);
+        border: none;
+        padding: 1rem;
+        font-weight: 600;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .signup-submit-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: 0.5s;
+    }
+
+    .signup-submit-btn:hover::before {
+        left: 100%;
+    }
+
+    .signup-form .form-floating > .form-control:focus ~ label,
+    .signup-form .form-floating > .form-control:not(:placeholder-shown) ~ label {
+        color: rgba(0, 255, 187, 0.8);
+        transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+    }
+
+    .signup-form .form-floating > .form-control:focus,
+    .signup-form .form-floating > .form-control:not(:placeholder-shown) {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Add animated background gradient */
+    @keyframes gradientAnimation {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    #signupModal .modal-content {
+        background: linear-gradient(
+            -45deg, 
+            #0f172a,
+            #1e293b,
+            #1e3a8a,
+            #1e40af
+        );
+        background-size: 400% 400%;
+        animation: gradientAnimation 15s ease infinite;
+    }
+</style>
